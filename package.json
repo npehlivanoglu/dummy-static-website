@@ -1,0 +1,9 @@
+{
+  "name": "dumm-static-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Retro 8-bit Mario flagpole stage-clear static website for 1-click PaaS deploy demos",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html style.css audio.js game.js dist/"
+  }
+}

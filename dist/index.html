@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STAGE CLEAR! — Deploy Successful</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="crt-wrapper">
+    <main class="arcade-cabinet">
+      <!-- Top NES HUD -->
+      <header class="nes-hud" aria-label="Game Status">
+        <div class="hud-col">
+          <span class="hud-label">DEPLOY</span>
+          <span class="hud-value" id="hud-score">000000</span>
+        </div>
+        <div class="hud-col hud-coins">
+          <span class="coin-icon" aria-hidden="true"></span>
+          <span class="hud-value">×<span id="hud-coins">01</span></span>
+        </div>
+        <div class="hud-col">
+          <span class="hud-label">WORLD</span>
+          <span class="hud-value">1-1</span>
+        </div>
+        <div class="hud-col">
+          <span class="hud-label">TIME</span>
+          <span class="hud-value" id="hud-time">300</span>
+        </div>
+      </header>
+
+      <!-- Main Pixel-Art Canvas Stage -->
+      <section class="stage-container">
+        <canvas id="game-canvas" width="512" height="320" aria-label="Retro Mario flagpole celebration scene"></canvas>
+        <div class="scanlines" aria-hidden="true"></div>
+
+        <!-- Victory Banner Overlay -->
+        <div id="victory-banner" class="victory-banner hidden" role="status" aria-live="polite">
+          <p class="banner-title">COURSE CLEAR!</p>
+          <p class="banner-sub">DEPLOY SUCCESSFUL • LIVE ON PROD</p>
+        </div>
+
+        <!-- Audio Unlock / Start Prompt -->
+        <button id="start-overlay" class="start-overlay" type="button" aria-label="Enable audio and start Mario flagpole animation">
+          <span class="start-box">
+            <span class="start-badge">1-CLICK DEPLOY COMPLETE</span>
+            <span class="start-cta">▶ PRESS START</span>
+            <span class="start-hint">PULL THE FLAG &amp; PLAY MUSIC (SPACE / CLICK)</span>
+          </span>
+        </button>
+      </section>
+
+      <!-- Retro Control Deck -->
+      <footer class="control-bar">
+        <div class="status-pill">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">READY TO CELEBRATE</span>
+        </div>
+
+        <div class="controls-right">
+          <button id="btn-replay" class="nes-btn nes-btn-primary" type="button">
+            🚩 REPLAY
+          </button>
+          <button id="btn-mute" class="nes-btn" type="button" aria-pressed="false">
+            🔊 SOUND: ON
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
